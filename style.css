@@ -38,7 +38,7 @@ header p { margin: 0; }
 .support { margin-top: 2.5rem; }
 .support h2 { margin: 0 0 0.25rem; }
 .button {
-  display: inline-block; padding: 0.7rem 1.1rem; border-radius: 12px;
+  display: inline-block; padding: 0.7rem 1.1rem; border-radius: 12px; margin: 0 0.5rem 0.5rem 0;
   background: var(--accent); color: var(--paper); font-weight: 600; text-decoration: none;
 }
 .button:hover, .button:focus-visible { filter: brightness(1.1); }
