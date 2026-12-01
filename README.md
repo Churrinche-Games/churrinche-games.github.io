@@ -11,6 +11,7 @@ GitHub Pages from `main`. Plain HTML and CSS, no build step.
   `<game>/privacy/` (kept in step with the game's `docs/privacy-policy.md`). Games: Bichoku, Moneditas.
 - Adding a game: copy its cover, add an `<article class="game">` before the "next game" tile, and
   add its privacy page.
+- `theme.js`: light/dark, following the system until the visitor flips it (saved; the privacy pages load it too).
 - Tests: `node --test tests/` (Node 26).
 
 Questions or problems with a game: open an issue here.

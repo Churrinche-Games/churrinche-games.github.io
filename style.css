@@ -4,13 +4,20 @@
   --accent: #b5532a;
   --shade: #e3d2ba;
 }
+/* Dark follows the system unless theme.js set data-theme="light"; data-theme="dark" forces it. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper: #241d17;
     --line: #eadccb;
     --accent: #e08a5f;
     --shade: #3a2f26;
   }
+}
+:root[data-theme="dark"] {
+  --paper: #241d17;
+  --line: #eadccb;
+  --accent: #e08a5f;
+  --shade: #3a2f26;
 }
 * { box-sizing: border-box; }
 html { background: var(--paper); color: var(--line); }
@@ -38,8 +45,19 @@ html.bilingual[lang="en"] body [lang="es"] { display: none; }
 .home > :not(.band, svg[hidden]) { max-width: 60rem; margin-inline: auto; padding-inline: 1rem; }
 .home h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; }
 
-.switch { display: flex; justify-content: flex-end; padding-top: 1rem; }
-html:not(.js) .switch { visibility: hidden; }
+.controls { display: flex; justify-content: flex-end; align-items: center; gap: 0.6rem; padding-top: 1rem; }
+html:not(.js) .controls { visibility: hidden; }
+.switch { display: flex; }
+.theme {
+  display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; cursor: pointer;
+  background: none; color: var(--line); border: 1.5px solid var(--line); border-radius: 999px;
+}
+.theme svg { width: 1.05rem; height: 1.05rem; fill: currentColor; stroke: currentColor; stroke-width: 0; }
+.theme .sun path { fill: none; stroke-width: 2; stroke-linecap: round; }
+/* Show the theme the button switches to. */
+.theme .sun { display: none; }
+:root[data-theme="dark"] .theme .sun { display: block; }
+:root[data-theme="dark"] .theme .moon { display: none; }
 .switch button {
   font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
   background: none; color: var(--line); border: 1.5px solid var(--line); padding: 0.2rem 0.75rem;
