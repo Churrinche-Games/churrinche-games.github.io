@@ -3,7 +3,14 @@
 The Churrinche Games website: a landing page and each game's privacy policy (es + en), served by
 GitHub Pages from `main`. Plain HTML and CSS, no build step.
 
-- `index.html`, `style.css`, `logo.png` (from game-kit's `docs/brand/churrinche-500.png`)
-- `bichoku/privacy/` (kept in step with bichoku's `docs/privacy-policy.md`), `bichoku/icon.png`
+- `index.html`, `style.css`: the landing page. Every text is there in Spanish and English
+  (`<span lang="es">` / `<span lang="en">`); `lang.mjs` shows one, picked from a saved choice, then
+  the browser's languages, then English. Without JavaScript it shows Spanish.
+- `bird.svg`, `logo.png`, `banner.png` (link previews): from game-kit's `docs/brand/`.
+- `<game>/cover.png` (the game's `build/store/cover-630x500.png`), `<game>/icon.png`,
+  `<game>/privacy/` (kept in step with the game's `docs/privacy-policy.md`). Games: Bichoku, Moneditas.
+- Adding a game: copy its cover, add an `<article class="game">` before the "next game" tile, and
+  add its privacy page.
+- Tests: `node --test tests/` (Node 26).
 
 Questions or problems with a game: open an issue here.

@@ -23,27 +23,95 @@ body {
 h1, h2, h3 { line-height: 1.2; }
 h1 { font-size: 2.25rem; margin: 0 0 0.25rem; }
 a { color: var(--accent); }
-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
-header img { width: 72px; height: 72px; border-radius: 16px; }
-header p { margin: 0; }
-.game {
-  display: flex; gap: 1rem; align-items: center;
-  border: 2px solid var(--line); border-radius: 16px; padding: 1rem;
-  background: var(--shade);
-}
-.game img { width: 96px; height: 96px; border-radius: 20px; flex: none; }
-.game h2 { margin: 0 0 0.25rem; }
-.game p { margin: 0.25rem 0; }
+
+/* Privacy pages: the English half under a divider. */
 .lang { border-top: 2px solid var(--shade); margin-top: 2rem; padding-top: 1rem; }
-.support { margin-top: 2.5rem; }
-.support h2 { margin: 0 0 0.25rem; }
-.button {
-  display: inline-block; padding: 0.7rem 1.1rem; border-radius: 12px; margin: 0 0.5rem 0.5rem 0;
-  background: var(--accent); color: var(--paper); font-weight: 600; text-decoration: none;
+
+/* ---- Home page ---- */
+
+/* One language at a time: lang.mjs sets <html lang>; without it, Spanish. */
+html.bilingual[lang="es"] body [lang="en"],
+html.bilingual[lang="en"] body [lang="es"] { display: none; }
+
+.home { max-width: none; padding: 0; }
+.home > svg[hidden] { display: none; }
+.home > :not(.band, svg[hidden]) { max-width: 60rem; margin-inline: auto; padding-inline: 1rem; }
+.home h2 { font-size: 1.5rem; margin: 2.5rem 0 1rem; }
+
+.switch { display: flex; justify-content: flex-end; padding-top: 1rem; }
+html:not(.js) .switch { visibility: hidden; }
+.switch button {
+  font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+  background: none; color: var(--line); border: 1.5px solid var(--line); padding: 0.2rem 0.75rem;
 }
+.switch button:first-child { border-radius: 999px 0 0 999px; }
+.switch button:last-child { border-radius: 0 999px 999px 0; border-left: none; }
+.switch button[aria-pressed="true"] { background: var(--line); color: var(--paper); }
+
+.hero { display: flex; align-items: center; gap: 1.5rem; margin-top: 0.5rem; }
+.hero img { width: 9rem; height: 9rem; border-radius: 28px; flex: none; }
+.hero h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); }
+.hero h1::after {
+  content: ""; display: block; width: 4.5rem; height: 3px; margin-top: 0.4rem; background: var(--accent);
+}
+.hero p { margin: 0.5rem 0 0; font-size: 1.15rem; }
+
+.games {
+  display: grid; gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+.game {
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 2px solid var(--line); border-radius: 16px; background: var(--shade);
+}
+.game > img { display: block; width: 100%; height: auto; border-bottom: 2px solid var(--line); }
+.game .body { display: flex; flex-direction: column; flex: 1; padding: 0.9rem 1rem 1rem; }
+.game h3 { margin: 0; font-size: 1.25rem; }
+.game p { margin: 0.25rem 0 0.75rem; font-size: 0.95rem; }
+.game .actions { margin-top: auto; margin-bottom: 0.5rem; }
+.game.next {
+  border-style: dashed; background: none; opacity: 0.7;
+  align-items: center; justify-content: center; text-align: center; min-height: 12rem;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.button {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.5rem 0.85rem; border-radius: 10px;
+  background: var(--accent); color: var(--paper); border: 1.5px solid var(--accent);
+  font-size: 0.95rem; font-weight: 600; text-decoration: none; line-height: 1.2;
+}
+.button.outline { background: none; color: var(--line); border-color: var(--line); }
 .button:hover, .button:focus-visible { filter: brightness(1.1); }
-.button small { font-weight: 400; opacity: 0.85; }
-footer { margin-top: 3rem; font-size: 0.9rem; opacity: 0.8; }
-@media (max-width: 30rem) {
-  .game { flex-direction: column; align-items: flex-start; }
+.button svg, .source svg { width: 1.1em; height: 1.1em; fill: currentColor; flex: none; }
+.button svg.wide { width: 1.3em; }
+.button small { font-weight: 400; opacity: 0.75; }
+.source { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.9rem; align-self: flex-start; }
+.source svg { width: 1em; height: 1em; }
+
+.pills { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pills li { background: var(--shade); border-radius: 999px; padding: 0.35rem 0.95rem; font-size: 0.95rem; }
+
+.band {
+  margin-top: 3.5rem; padding: 2.5rem 1rem; text-align: center;
+  background: var(--accent); color: var(--paper);
+}
+.band h2 { margin: 0 0 0.5rem; }
+.band p { max-width: 36rem; margin: 0 auto 1.25rem; }
+.band .actions { justify-content: center; max-width: none; margin: 0; }
+.band .button { background: var(--paper); color: var(--line); border-color: var(--paper); padding: 0.65rem 1.1rem; font-size: 1rem; }
+.band .button svg { width: 1.35em; height: 1.35em; }
+.band .button svg.wide { width: 1.5em; }
+.band svg.sponsors { fill: #bf3989; }
+.band svg.kofi { fill: #ff5e5b; }
+
+.home footer {
+  display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem;
+  padding-block: 1.5rem 2.5rem; font-size: 0.9rem;
+}
+.home footer span { opacity: 0.8; }
+
+@media (max-width: 34rem) {
+  .hero { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .hero img { width: 6rem; height: 6rem; border-radius: 20px; }
 }
