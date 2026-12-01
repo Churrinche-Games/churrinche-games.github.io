@@ -64,9 +64,13 @@ Top to bottom:
    with its own logo: Cafecito (Argentina), GitHub Sponsors, Ko-fi.
 6. **Footer:** © Churrinche Games, the studio email, the GitHub org and the itch.io profile.
 
-Language: every text node exists in Spanish and English and the script shows one. The page opens
-in the browser's language (Spanish for `es-*`, otherwise English), the choice is saved (wrapped in
-try/catch), `<html lang>` follows it, and without JavaScript the page shows Spanish.
+Language: every text node exists in Spanish and English and the script shows one. On a first
+visit the page walks the browser's preferred languages (`navigator.languages`, in order) and picks
+the first one the site supports, matching on the base language (`es-AR`, `es-419` → Spanish;
+`en-GB` → English). If none is supported it falls back to English. A choice made with the switch
+is saved (wrapped in try/catch) and wins over the browser on later visits. `<html lang>` follows
+the shown language, and without JavaScript the page shows Spanish. Adding a language later means
+adding its strings and its code to the supported list.
 
 Themes: light and dark follow the system, with the existing palette tokens. The bird sits on a
 paper-coloured tile in dark mode, since its engraving lines are paper-coloured.
