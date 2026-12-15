@@ -8,7 +8,8 @@ GitHub Pages from `main`. Plain HTML and CSS, no build step.
   the browser's languages, then English. Without JavaScript it shows Spanish.
 - `bird.svg`, `logo.png`, `banner.png` (link previews): from game-kit's `docs/brand/`.
 - `<game>/cover.png` (the game's `build/store/cover-630x500.png`), `<game>/icon.png`,
-  `<game>/privacy/` (kept in step with the game's `docs/privacy-policy.md`). Games: Bichoku, Moneditas; Comealfajores has only its privacy page until it is released.
+  `<game>/privacy/` (kept in step with the game's `docs/privacy-policy.md`). Games: Bichoku, Moneditas,
+  Comealfajores (browser only until it is on Google Play; then add its button).
 - Adding a game: copy its cover, add an `<article class="game">` before the "next game" tile, and
   add its privacy page.
 - `theme.js`: light/dark, following the system until the visitor flips it (saved; the privacy pages load it too).
