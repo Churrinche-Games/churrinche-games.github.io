@@ -9,7 +9,7 @@ GitHub Pages from `main`. Plain HTML and CSS, no build step.
 - `bird.svg`, `logo.png`, `banner.png` (link previews): from game-kit's `docs/brand/`.
 - `<game>/cover.png` (the game's `build/store/cover-630x500.png`), `<game>/icon.png`,
   `<game>/privacy/` (kept in step with the game's `docs/privacy-policy.md`). Games: Bichoku, Moneditas,
-  Comealfajores; Teros (privacy page only, until it is released).
+  Comealfajores, Teros.
 - Adding a game: copy its cover, add an `<article class="game">` before the "next game" tile, and
   add its privacy page.
 - `theme.js`: light/dark, following the system until the visitor flips it (saved; the privacy pages load it too).
