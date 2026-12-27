@@ -154,3 +154,8 @@ html:not(.js) .controls { visibility: hidden; }
 .more li a > span { line-height: 1.35; }
 .more strong { display: block; font-size: 1.2rem; }
 .more footer { margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.8; text-align: center; }
+/* Two columns on a computer, so it doesn't look like a stretched phone. */
+@media (min-width: 52rem) {
+  .more { max-width: 52rem; padding-top: 3rem; }
+  .more ul { grid-template-columns: 1fr 1fr; }
+}
