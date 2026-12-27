@@ -10,8 +10,10 @@ GitHub Pages from `main`. Plain HTML and CSS, no build step.
 - `<game>/cover.png` (the game's `build/store/cover-630x500.png`), `<game>/icon.png`,
   `<game>/privacy/` (kept in step with the game's `docs/privacy-policy.md`). Games: Bichoku, Moneditas,
   Comealfajores, Teros, Acequias, Chin, Telar.
-- Adding a game: copy its cover, add an `<article class="game">` before the "next game" tile, and
-  add its privacy page.
+- `mas-juegos/`: the page that "More games" opens inside the games (`?game=<slug>&store=play|itch&lang=es|en`).
+  Released games point to it for good: never move it. No donations there, nor links to the home page.
+- Adding a game: copy its cover and its icon (192 px), add an `<article class="game">` before the "next game"
+  tile, a row at the top of `mas-juegos/index.html`, and its privacy page. A test checks both lists match.
 - `theme.js`: light/dark, following the system until the visitor flips it (saved; the privacy pages load it too).
 - Tests: `node --test tests/` (Node 26).
 

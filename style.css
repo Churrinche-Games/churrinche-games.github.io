@@ -133,3 +133,24 @@ html:not(.js) .controls { visibility: hidden; }
   .hero { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .hero img { width: 6rem; height: 6rem; border-radius: 20px; }
 }
+
+/* ---- More games, the page the games open ---- */
+
+.more { max-width: 34rem; padding-block: 1.5rem 2rem; }
+.more header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+.more header img { width: 4.5rem; height: 4.5rem; border-radius: 16px; flex: none; }
+.more h1 { font-size: 1.75rem; }
+.more header p { margin: 0; line-height: 1.35; }
+.more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.more li[hidden] { display: none; }
+.more li a {
+  display: flex; align-items: center; gap: 1rem; padding: 0.75rem;
+  border: 2px solid var(--line); border-radius: 16px; background: var(--shade);
+  color: var(--line); text-decoration: none;
+}
+.more li a::after { content: "›"; margin-left: auto; padding-right: 0.25rem; font-size: 1.75rem; line-height: 1; color: var(--accent); }
+.more li a:hover, .more li a:focus-visible { border-color: var(--accent); }
+.more li img { width: 4.5rem; height: 4.5rem; border-radius: 14px; flex: none; }
+.more li a > span { line-height: 1.35; }
+.more strong { display: block; font-size: 1.2rem; }
+.more footer { margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.8; text-align: center; }
